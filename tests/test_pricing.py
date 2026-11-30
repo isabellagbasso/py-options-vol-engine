@@ -12,3 +12,10 @@ def test_delta_put_call_relation():
     c_delta = greeks(S, K, T, r, sigma, "call")["delta"]
     p_delta = greeks(S, K, T, r, sigma, "put")["delta"]
     assert np.isclose(c_delta - p_delta, 1.0, atol=1e-8)
+from src.vol_engine.implied_vol import implied_volatility
+
+def test_implied_vol_roundtrip():
+    S, K, T, r, true_sigma = 100.0, 105.0, 0.75, 0.04, 0.32
+    mkt_price = call_price(S, K, T, r, true_sigma)
+    solved_iv = implied_volatility(mkt_price, S, K, T, r, "call")
+    assert np.isclose(solved_iv, true_sigma, atol=1e-7)
